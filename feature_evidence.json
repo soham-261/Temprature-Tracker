@@ -1,0 +1,86 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-react-frontend-that-fetches-live-weather-temperature-data-from-the-open-meteo-api-https-api-open-meteo-com-v1-forecast-a-free-no-key-required-weather-api-based-on-user-provided-city-name-or-coordinates-display-current-temperature-feels-like-temperature-weather-condition-and-an-hourly-temperature-trend-for-the-day",
+      "featureTitle": "Implement a React frontend that fetches live weather/temperature data from the Open-Meteo API (https://api.open-meteo.com/v1/forecast) — a free, no-key-required weather API — based on user-provided city name or coordinates. Display current temperature, feels-like temperature, weather condition, and an hourly temperature trend for the day.",
+      "files": [
+        "frontend/src/components/HourlyTrendChart.tsx",
+        "frontend/src/components/LocationInput.tsx",
+        "frontend/src/components/WeatherDisplay.tsx",
+        "frontend/src/hooks/useWeatherData.ts",
+        "frontend/src/services/weatherApi.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-allow-users-to-save-fetched-temperature-readings-to-the-backend-canister-and-display-a-history-log-of-saved-readings-sorted-by-most-recent-first",
+      "featureTitle": "Allow users to save fetched temperature readings to the backend canister and display a history log of saved readings sorted by most recent first.",
+      "files": [
+        "frontend/src/components/ReadingsHistory.tsx",
+        "frontend/src/components/SaveReadingButton.tsx",
+        "frontend/src/utils/formatters.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-and-apply-a-bold-visually-striking-ui-theme-inspired-by-heat-and-cold-gradients-using-deep-navy-backgrounds-vivid-amber-orange-to-cyan-temperature-color-scales-glassmorphism-cards-smooth-animated-transitions-and-expressive-typography-the-layout-must-be-responsive-and-intuitive-on-both-desktop-and-mobile",
+      "featureTitle": "Design and apply a bold, visually striking UI theme inspired by heat and cold gradients — using deep navy backgrounds, vivid amber/orange-to-cyan temperature color scales, glassmorphism cards, smooth animated transitions, and expressive typography. The layout must be responsive and intuitive on both desktop and mobile.",
+      "files": [
+        "frontend/src/components/ParticleBackground.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-the-generated-hero-background-image-and-any-decorative-assets-as-static-files-from-frontend-public-assets-generated",
+      "featureTitle": "Render the generated hero background image and any decorative assets as static files from frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

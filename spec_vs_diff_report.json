@@ -1,0 +1,99 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T18:47:44.970Z",
+  "summary": "The diff implements most requirements well. The backend actor exists with temperature storage and query functions, the React frontend fetches from Open-Meteo, displays weather data with glassmorphism UI, saves readings, and shows history. However, there are notable deviations: the backend function signatures differ from the spec (different function names, extra 'unit' parameter, missing optional return type for getLatestByLocation), and the AC for getReadings() returning a flat array is not met. The spec-required generated image files are referenced in components but the actual image files are not present in the diff (only 2 omitted files noted). Overall implementation is solid but has backend API contract mismatches.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "getReadings() : async [TemperatureRecord] function returns all stored records",
+      "reason": "The backend exposes getAllReadings() returning [(Text, [TemperatureReading])] (a map-like array of tuples), not a flat [TemperatureRecord] as specified. The function name and return type both deviate from the AC.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "getLatestByLocation(location: Text) : async ?TemperatureRecord returns most recent reading for that location",
+      "reason": "The backend has getLatestReading(location) but it returns TemperatureReading (not optional ?TemperatureReading) and traps on missing data instead of returning null/none. The function name also differs (getLatestReading vs getLatestByLocation).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "addReading(location: Text, tempCelsius: Float) : async () function exists",
+      "reason": "The backend's addReading takes three parameters (location, temperature, unit) instead of the specified two (location, tempCelsius). The parameter name also differs (temperature vs tempCelsius).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Actor stores a list of temperature records with fields: location (Text), tempCelsius (Float), timestamp (Int)",
+      "reason": "The TemperatureReading type uses 'temperature' instead of 'tempCelsius' and adds an extra 'unit' field not in the spec. The timestamp type is Time.Time rather than Int as specified.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Generated images are referenced from /assets/generated/ paths in the React components; Images load correctly in the deployed frontend",
+      "reason": "The components reference /assets/generated/hero-bg.dim_1920x1080.png and /assets/generated/thermometer-icon.dim_256x256.png, but the actual image files are listed as omitted from the diff due to limits. Their presence in frontend/public/assets/generated/ cannot be confirmed.",
+      "evidence": [
+        "frontend/src/components/ParticleBackground.tsx",
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend stores a 'unit' field (C/F) per reading, allowing mixed Celsius/Fahrenheit storage",
+      "reason": "The spec only requires tempCelsius (Float) storage. The implementation adds a 'unit' Text field and accepts temperature in either unit, which was not requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/SaveReadingButton.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "getHistoryForLocation() backend function for retrieving sorted history per location",
+      "reason": "This function was not specified in the BuildRequest requirements. The spec only calls for addReading, getReadings, and getLatestByLocation.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Quick city shortcut buttons (New York, London, Tokyo, Paris, Sydney, Dubai)",
+      "reason": "The spec requires a city name input but does not specify preset quick-city buttons as a feature.",
+      "evidence": [
+        "frontend/src/components/LocationInput.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/HourlyTrendChart.tsx",
+    "frontend/src/components/LocationInput.tsx",
+    "frontend/src/components/ParticleBackground.tsx",
+    "frontend/src/components/ReadingsHistory.tsx",
+    "frontend/src/components/SaveReadingButton.tsx",
+    "frontend/src/components/WeatherDisplay.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useWeatherData.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/services/weatherApi.ts",
+    "frontend/src/utils/formatters.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

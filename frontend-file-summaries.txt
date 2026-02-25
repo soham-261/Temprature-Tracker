@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with deep navy OKLCH color system, Space Grotesk + Orbitron fonts, glassmorphism utilities, temperature color scale CSS variables, and animation keyframes for orbs, fade-in, slide-up, and float effects.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Space Grotesk/Orbitron fonts, temperature scale colors, navy palette, glow box shadows, and custom animation utilities.",
+  "frontend/src/services/weatherApi.ts": "Weather API service that geocodes city names via Open-Meteo geocoding API and fetches current weather + hourly forecast data, plus helper functions for temperature conversion and color mapping.",
+  "frontend/src/hooks/useWeatherData.ts": "React Query hook managing city search state, weather data fetching, and loading/error states for the weather API integration.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all saved temperature readings from the backend and adding new readings via mutation with automatic cache invalidation.",
+  "frontend/src/utils/formatters.ts": "Utility functions for formatting bigint timestamps to human-readable strings, temperature values with units, relative time (time ago), and hour labels for the chart.",
+  "frontend/src/components/ParticleBackground.tsx": "Fixed decorative background component with hero image, gradient overlay, animated floating orbs (cyan/amber/purple), and a subtle grid pattern.",
+  "frontend/src/components/LocationInput.tsx": "Glassmorphism search input with city name entry, Enter key support, search button with loading state, and quick-access buttons for popular cities.",
+  "frontend/src/components/WeatherDisplay.tsx": "Main weather card showing current temperature in Celsius/Fahrenheit with dynamic color based on temperature value, weather condition emoji, feels-like, wind speed, and humidity stats.",
+  "frontend/src/components/HourlyTrendChart.tsx": "Recharts AreaChart displaying 24-hour temperature trend with cyan-to-red gradient stroke and fill, using native SVG `<defs>`, `<linearGradient>`, and `<stop>` elements inline (not imported from recharts), with a custom tooltip and responsive container.",
+  "frontend/src/components/SaveReadingButton.tsx": "Gradient button that saves the current weather reading to the backend canister with loading/success state feedback.",
+  "frontend/src/components/ReadingsHistory.tsx": "History panel fetching all saved readings from the backend, sorted by most recent, displayed as glassmorphism cards with temperature color coding and relative timestamps.",
+  "frontend/src/App.tsx": "Main application component orchestrating the full single-page dashboard with header, search, weather display, hourly chart, save button, history panel, and footer with attribution."
+}

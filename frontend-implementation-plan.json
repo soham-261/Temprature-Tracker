@@ -1,0 +1,132 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Creative Temperature Tracking Website with Weather API",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Fetch and display live weather data from Open-Meteo API with hourly temperature trend visualization",
+      "acceptanceCriteria": [
+        "User can type a city name or use a default location to fetch live temperature",
+        "Current temperature is fetched from Open-Meteo API and displayed in both Celsius and Fahrenheit",
+        "Feels-like temperature and weather condition code are displayed",
+        "Hourly temperature trend for the current day is rendered as a line chart or visual graph",
+        "Loading and error states are handled gracefully with user-friendly messages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/weatherApi.ts",
+          "operation": "create",
+          "description": "Create a weather API service that fetches current temperature, feels-like temperature, weather condition, and hourly forecast from Open-Meteo API (https://api.open-meteo.com/v1/forecast) using latitude/longitude. Include helper function to geocode city names to coordinates using Open-Meteo's geocoding API."
+        },
+        {
+          "path": "frontend/src/hooks/useWeatherData.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that manages fetching weather data for a given location (city name or coordinates), handles loading/error states, and provides refetch capability."
+        },
+        {
+          "path": "frontend/src/components/WeatherDisplay.tsx",
+          "operation": "create",
+          "description": "Create a glassmorphism-styled weather card component that displays current temperature (Celsius and Fahrenheit), feels-like temperature, weather condition icon/description, and location name. Apply dynamic color gradients from cyan (cold) to amber/red (hot) based on temperature value. Reference the generated thermometer icon at frontend/public/assets/generated/thermometer-icon.dim_256x256.png as a decorative element."
+        },
+        {
+          "path": "frontend/src/components/HourlyTrendChart.tsx",
+          "operation": "create",
+          "description": "Create a line chart component using recharts library to visualize hourly temperature trends for the current day. Style with gradient fills matching the heat/cold color scale (cyan to amber). Display time labels on x-axis and temperature values on y-axis."
+        },
+        {
+          "path": "frontend/src/components/LocationInput.tsx",
+          "operation": "create",
+          "description": "Create a search input component that allows users to type a city name and trigger weather data fetch. Include a search button and handle Enter key submission. Apply glassmorphism styling consistent with the theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Enable saving temperature readings to backend and display saved readings history",
+      "acceptanceCriteria": [
+        "A 'Save Reading' button calls the backend addReading function with current location and temperature",
+        "Saved readings history panel shows location, temperature, and formatted timestamp",
+        "History updates immediately after saving without a full page reload",
+        "History is fetched on page load using React Query"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useTemperatureReadings.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching all temperature readings from the backend (getAllReadings) and for saving a new reading (addReading mutation). Configure automatic refetch after mutation success to update the history list immediately."
+        },
+        {
+          "path": "frontend/src/components/SaveReadingButton.tsx",
+          "operation": "create",
+          "description": "Create a glassmorphism-styled button component that triggers the addReading mutation with current location, temperature, and unit. Show loading state during save and success feedback after completion. Disable button when no weather data is loaded."
+        },
+        {
+          "path": "frontend/src/components/ReadingsHistory.tsx",
+          "operation": "create",
+          "description": "Create a history panel component that displays all saved temperature readings grouped by location, sorted by most recent first. Format timestamps in a human-readable way (e.g., 'Jan 15, 2025 at 3:45 PM'). Apply glassmorphism card styling and smooth fade-in animations for new entries. Handle empty state with a friendly message."
+        },
+        {
+          "path": "frontend/src/utils/formatters.ts",
+          "operation": "create",
+          "description": "Create utility functions for formatting timestamps (convert bigint to readable date/time strings), temperature values (with units), and temperature color calculation (map Celsius value to cyan-amber gradient color)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply bold heat/cold gradient theme with glassmorphism, animations, and responsive design",
+      "acceptanceCriteria": [
+        "Background uses a deep navy or dark space gradient (#0a0e1a to #1a1f3a range)",
+        "Temperature cards use glassmorphism style (frosted glass effect with backdrop-blur)",
+        "Temperature value color shifts dynamically from icy cyan (cold) to vivid amber/red (hot) based on value",
+        "Animated weather icon or particle effect (e.g., floating orbs) reinforces the temperature mood",
+        "Smooth fade-in/slide-up animations on data load",
+        "Layout is fully responsive for mobile and desktop breakpoints",
+        "Typography uses a modern, clean sans-serif with large bold temperature numerals as the focal point"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add custom CSS for deep navy space gradient background (#0a0e1a to #1a1f3a), glassmorphism utilities (frosted glass with backdrop-blur-md), temperature color scale CSS variables (--temp-cold: cyan, --temp-hot: amber/red), and smooth animation keyframes (fade-in, slide-up). Import a modern sans-serif font (e.g., Inter or Poppins from Google Fonts)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors for temperature gradient scale (cyan-400 to amber-500 to red-600), add backdrop-blur utilities, define responsive breakpoints, and add animation utilities (fade-in, slide-up with durations)."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a main layout component that applies the deep navy gradient background, renders the generated hero background image (frontend/public/assets/generated/hero-bg.dim_1920x1080.png) as a fixed background layer with reduced opacity, and includes optional floating particle animation effect. Wrap all page content in a responsive container with appropriate padding for mobile and desktop."
+        },
+        {
+          "path": "frontend/src/components/ParticleBackground.tsx",
+          "operation": "create",
+          "description": "Create an optional decorative component that renders subtle floating orbs or particles with cyan and amber glows to reinforce the temperature duality theme. Use CSS animations for smooth, slow movement. Position absolutely behind main content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Wire generated hero background and thermometer icon assets into the UI",
+      "acceptanceCriteria": [
+        "Generated images are referenced from /assets/generated/ paths in the React components",
+        "Images load correctly in the deployed frontend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace existing App content with the Layout component wrapping LocationInput, WeatherDisplay, HourlyTrendChart, SaveReadingButton, and ReadingsHistory components. Arrange components in a single-page dashboard layout with weather data at the top and saved history below. Add QueryClientProvider from React Query to enable data fetching hooks throughout the app. Ensure the generated hero background image at frontend/public/assets/generated/hero-bg.dim_1920x1080.png and thermometer icon at frontend/public/assets/generated/thermometer-icon.dim_256x256.png are properly wired into Layout and WeatherDisplay components respectively."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure React Query's QueryClient is instantiated and provided to the app via QueryClientProvider wrapper around the App component. Import necessary React Query setup."
+        }
+      ]
+    }
+  ]
+}

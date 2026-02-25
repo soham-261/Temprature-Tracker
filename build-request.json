@@ -1,0 +1,122 @@
+{
+  "kind": "build_request",
+  "title": "Creative Temperature Tracking Website with Weather API",
+  "projectName": "ThermoTrack",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Build a Motoko backend actor that stores temperature readings (location name, temperature value in Celsius/Fahrenheit, timestamp) and exposes functions to add a reading, retrieve all readings, and retrieve the latest reading per location.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create a creative website for temprature tracking with API"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Actor stores a list of temperature records with fields: location (Text), tempCelsius (Float), timestamp (Int)",
+        "addReading(location: Text, tempCelsius: Float) : async () function exists",
+        "getReadings() : async [TemperatureRecord] function returns all stored records",
+        "getLatestByLocation(location: Text) : async ?TemperatureRecord returns most recent reading for that location"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a React frontend that fetches live weather/temperature data from the Open-Meteo API (https://api.open-meteo.com/v1/forecast) — a free, no-key-required weather API — based on user-provided city name or coordinates. Display current temperature, feels-like temperature, weather condition, and an hourly temperature trend for the day.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "temprature tracking with API"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can type a city name or use a default location to fetch live temperature",
+        "Current temperature is fetched from Open-Meteo API and displayed in both Celsius and Fahrenheit",
+        "Feels-like temperature and weather condition code are displayed",
+        "Hourly temperature trend for the current day is rendered as a line chart or visual graph",
+        "Loading and error states are handled gracefully with user-friendly messages"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Allow users to save fetched temperature readings to the backend canister and display a history log of saved readings sorted by most recent first.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "temprature tracking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Save Reading' button calls the backend addReading function with current location and temperature",
+        "Saved readings history panel shows location, temperature, and formatted timestamp",
+        "History updates immediately after saving without a full page reload",
+        "History is fetched on page load using React Query"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Design and apply a bold, visually striking UI theme inspired by heat and cold gradients — using deep navy backgrounds, vivid amber/orange-to-cyan temperature color scales, glassmorphism cards, smooth animated transitions, and expressive typography. The layout must be responsive and intuitive on both desktop and mobile.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "look creative attractive and user friendly"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Background uses a deep navy or dark space gradient (#0a0e1a to #1a1f3a range)",
+        "Temperature cards use glassmorphism style (frosted glass effect with backdrop-blur)",
+        "Temperature value color shifts dynamically from icy cyan (cold) to vivid amber/red (hot) based on value",
+        "Animated weather icon or particle effect (e.g., floating orbs) reinforces the temperature mood",
+        "Smooth fade-in/slide-up animations on data load",
+        "Layout is fully responsive for mobile and desktop breakpoints",
+        "Typography uses a modern, clean sans-serif with large bold temperature numerals as the focal point"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Render the generated hero background image and any decorative assets as static files from frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are referenced from /assets/generated/ paths in the React components",
+        "Images load correctly in the deployed frontend"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Open-Meteo API (https://api.open-meteo.com) only — it requires no API key and is freely accessible",
+    "Do not use external paid weather APIs requiring API keys (e.g., OpenWeatherMap paid tier)",
+    "All Motoko logic must remain in a single backend/main.mo actor file",
+    "Do not edit any files listed in frontend.immutablePaths"
+  ],
+  "nonGoals": [
+    "User authentication or login",
+    "Multi-user or per-user data separation",
+    "Weather forecasts beyond the current day's hourly view",
+    "Push notifications or real-time data streaming",
+    "Native mobile app"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract dark space background with soft glowing orbs in deep navy, electric cyan, and warm amber gradients suggesting temperature duality (hero-bg.dim_1920x1080.png)",
+      "Minimalist thermometer icon with a gradient fill from icy blue at the bottom to fiery orange-red at the top (thermometer-icon.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}
